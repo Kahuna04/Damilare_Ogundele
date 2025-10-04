@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS employees (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(128) NOT NULL,
+  email VARCHAR(191) NOT NULL UNIQUE,
+  department_id BIGINT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_employees_department_id (department_id),
+  CONSTRAINT fk_employees_department FOREIGN KEY (department_id) REFERENCES departments(id)
+    ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
